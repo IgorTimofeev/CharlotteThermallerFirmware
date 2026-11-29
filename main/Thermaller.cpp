@@ -53,7 +53,6 @@ namespace pizda {
 		);
 
 		renderer.setup(
-			false,
 			false
 		);
 
