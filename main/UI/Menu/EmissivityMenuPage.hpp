@@ -32,11 +32,11 @@ namespace pizda {
 		public:
 			EmissivityMenuPage();
 
-			EmissivityMenuItem manualItem {};
+			EmissivityMenuItem emissivityItem {};
 			EmissivityPresetMenuItem matteItem { "Matte", 95 };
 			EmissivityPresetMenuItem semiGlossItem { "Semi-gloss", 80 };
 			EmissivityPresetMenuItem glossyItem { "Semi-reflective", 45 };
 			EmissivityPresetMenuItem reflectiveItem { "Reflective", 10 };
-			RouteMenuItem backItem { "Back", MenuRoute::main };
+			RouteMenuItem backItem { "Back", MenuRoute::sensor };
 	};
 }

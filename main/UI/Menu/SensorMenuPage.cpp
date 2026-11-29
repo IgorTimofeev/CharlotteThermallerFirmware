@@ -54,8 +54,9 @@ namespace pizda {
 
 	SensorMenuPage::SensorMenuPage() : MenuPage("Sensor") {
 		addItems({
-			&sampleRateItem,
+			&emissivityItem,
 			&reflectedTemperatureItem,
+			&sampleRateItem,
 			&interpolationItem,
 			&backItem
 		});

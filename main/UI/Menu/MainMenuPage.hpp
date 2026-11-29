@@ -13,7 +13,6 @@ namespace pizda {
 			MainMenuPage();
 
 			RouteMenuItem paletteItem { "Palette", MenuRoute::palette };
-			RouteMenuItem emissivityItem { "Emissivity", MenuRoute::emissivity};
 			RouteMenuItem rangeItem { "Histogram", MenuRoute::histogram };
 			RouteMenuItem sensorItem { "Sensor", MenuRoute::sensor };
 			RouteMenuItem exitItem { "Close", MenuRoute::none };

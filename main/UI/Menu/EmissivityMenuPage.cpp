@@ -36,7 +36,7 @@ namespace pizda {
 		th.settings.writeLater();
 
 		const auto menuPage = dynamic_cast<EmissivityMenuPage*>(getSelector());
-		menuPage->manualItem.setValue(th.settings.emissivityPercent);
+		menuPage->emissivityItem.setValue(th.settings.emissivityPercent);
 
 		th.audioPlayer.play(&resources::sounds::feedback);
 
@@ -52,7 +52,7 @@ namespace pizda {
 
 	EmissivityMenuPage::EmissivityMenuPage() : MenuPage("Emissivity") {
 		addItems({
-			&manualItem,
+			&emissivityItem,
 			&matteItem,
 			&semiGlossItem,
 			&glossyItem,

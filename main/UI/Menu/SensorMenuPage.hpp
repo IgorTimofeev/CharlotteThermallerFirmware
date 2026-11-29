@@ -18,7 +18,6 @@ namespace pizda {
 			const char* variantToString() override;
 	};
 
-
 	class InterpolationMenuItem : public BoolMenuItem {
 		public:
 			InterpolationMenuItem();
@@ -30,8 +29,9 @@ namespace pizda {
 		public:
 			SensorMenuPage();
 
-			SampleRateMenuItem sampleRateItem {};
+			RouteMenuItem emissivityItem { "Emissivity", MenuRoute::emissivity };
 			RouteMenuItem reflectedTemperatureItem { "Ambient temperature", MenuRoute::sensorReflectedTemperature };
+			SampleRateMenuItem sampleRateItem {};
 			InterpolationMenuItem interpolationItem {};
 			RouteMenuItem backItem { "Back", MenuRoute::main };
 	};
