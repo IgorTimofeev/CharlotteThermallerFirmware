@@ -57,6 +57,7 @@ namespace pizda {
 
 			Application application {};
 			ThermalView thermalView {};
+			uint8_t FPS = 0;
 
 			void setRoute(const MenuRoute route);
 

@@ -29,6 +29,8 @@ namespace pizda {
 			constexpr static RGB565Color green = RGB888Color(0x42fc48).toRGB565();
 			constexpr static RGB565Color orange = RGB888Color(0xffc400).toRGB565();
 			constexpr static RGB565Color red = RGB888Color(0xff2e3c).toRGB565();
+			constexpr static RGB565Color magenta = RGB888Color(0xFF00FF).toRGB565();
+			constexpr static RGB565Color yellow = RGB888Color(0xFFFF00).toRGB565();
 
 			constexpr static Unscii16Font fontNormal {};
 			constexpr static Vaticanus8Font fontSmall {};

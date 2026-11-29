@@ -25,13 +25,14 @@ namespace pizda {
 					constexpr static gpio_num_t MOSI = GPIO_NUM_16;
 			};
 
-			class Screen {
+			class Display {
 				public:
 					constexpr static gpio_num_t SS = GPIO_NUM_17;
 					constexpr static gpio_num_t DC = GPIO_NUM_18;
 					constexpr static gpio_num_t RST = GPIO_NUM_48;
 
-					constexpr static uint32_t SPIFrequency = 80'000'000;
+					constexpr static uint8_t SPIMode = 0;
+					constexpr static uint32_t SPIFrequencyHz = 80'000'000;
 			};
 
 			class Battery {

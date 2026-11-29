@@ -31,31 +31,17 @@ namespace pizda {
 
 		// First, let's render a splash screen while we wait for the peripherals to finish warming up
 
-		// I2C
-		{
-			i2c_master_bus_config_t bus {};
-			bus.clk_source = I2C_CLK_SRC_DEFAULT;
-			bus.i2c_port = config::I2C::port;
-			bus.scl_io_num = config::I2C::SCL;
-			bus.sda_io_num = config::I2C::SDA;
-			bus.glitch_ignore_cnt = 7;
-			bus.flags.enable_internal_pullup = true;
-
-			const auto state = i2c_new_master_bus(&bus, &I2CMasterBus);
-			ESP_ERROR_CHECK_WITHOUT_ABORT(state);
-		}
-
 		// Display
 		displayInterface.setup(
 			config::SPI::MOSI,
 			config::SPI::SCK,
-			config::Screen::SS,
-			config::Screen::DC,
-			config::Screen::RST,
+			config::Display::SS,
+			config::Display::DC,
+			config::Display::RST,
 
-			SPI2_HOST,
-			0,
-			config::Screen::SPIFrequency
+			config::SPI::hostDevice,
+			config::Display::SPIMode,
+			config::Display::SPIFrequencyHz
 		);
 
 		display.setup(
@@ -66,7 +52,11 @@ namespace pizda {
 			ColorModel::RGB565
 		);
 
-		renderer.setup();
+		renderer.setup(
+			false,
+			false
+		);
+
 		renderer.setTarget(&display);
 
 		// Rendering splash screen
@@ -81,6 +71,20 @@ namespace pizda {
 
 		// Settings come first
 		settings.read();
+
+		// I2C
+		{
+			i2c_master_bus_config_t bus {};
+			bus.clk_source = I2C_CLK_SRC_DEFAULT;
+			bus.i2c_port = config::I2C::port;
+			bus.scl_io_num = config::I2C::SCL;
+			bus.sda_io_num = config::I2C::SDA;
+			bus.glitch_ignore_cnt = 7;
+			bus.flags.enable_internal_pullup = true;
+
+			const auto state = i2c_new_master_bus(&bus, &I2CMasterBus);
+			ESP_ERROR_CHECK_WITHOUT_ABORT(state);
+		}
 
 		// ADC
 		{
@@ -151,9 +155,13 @@ namespace pizda {
 			joystick.tick();
 			batteryTick();
 
+			const auto time = esp_timer_get_time();
+
 			application.tick();
 			application.updateLayout();
 			application.render();
+
+			FPS = 1'000'000 / (esp_timer_get_time() - time);
 
 			vTaskDelay(settings.interpolation ? 1 : pdMS_TO_TICKS(1'000 / 32));
 		}
