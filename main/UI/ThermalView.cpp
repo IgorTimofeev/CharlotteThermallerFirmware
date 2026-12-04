@@ -293,6 +293,7 @@ namespace pizda {
 			constexpr static uint8_t batteryTipWidth = 2;
 			constexpr static uint8_t batteryTipHeight = 4;
 			constexpr static uint8_t batteryBodyThickness = 1;
+			constexpr static uint16_t batteryMaxChargeWidth = batteryWidth - batteryTipWidth - batteryBodyThickness * 2;
 
 			const int32_t histogramX = bounds.getX() + toolbarMargin;
 			const int32_t histogramY = y2 - toolbarMargin - histogramHeight;
@@ -301,7 +302,6 @@ namespace pizda {
 			const int32_t batteryX = x2 - toolbarMargin - batteryWidth;
 			const int32_t batteryY = histogramY;
 			const int32_t batteryYCenter = batteryY + batteryHeight / 2;
-			constexpr uint16_t batteryMaxChargeWidth = batteryWidth - batteryTipWidth - batteryBodyThickness * 2;
 
 			// Rendering histogram
 			{
@@ -356,18 +356,17 @@ namespace pizda {
 			{
 				// Tip
 				renderer->fillRectangle(
-					Rectangle(batteryX, batteryYCenter - batteryTipHeight / 2, batteryTipWidth, batteryTipHeight),
+					Rectangle(batteryX + batteryWidth - batteryTipWidth, batteryYCenter - batteryTipHeight / 2, batteryTipWidth, batteryTipHeight),
 					&Theme::bg1
 				);
 
 				// Body
 				renderer->strokeRectangle(
-					Rectangle(batteryX + batteryTipWidth, batteryY, batteryWidth - batteryTipWidth, batteryHeight),
+					Rectangle(batteryX, batteryY, batteryWidth - batteryTipWidth, batteryHeight),
 					&Theme::bg1
 				);
 
 				// Charge
-				// const auto batteryCharge = th.battery.getChargeUint16();
 				static int32_t batteryChargeP = 0xFFFF;
 
 				batteryChargeP -= 0xFFFF * 10 / 1000;
@@ -376,6 +375,8 @@ namespace pizda {
 					batteryChargeP = 0xFFFF;
 
 				const uint16_t batteryCharge = static_cast<uint16_t>(batteryChargeP);
+
+				// const auto batteryCharge = th.battery.getChargeUint16();
 				const auto batteryChargeWidth = Math::divideRounding<uint32_t>(batteryCharge * batteryMaxChargeWidth, 0xFFFF);
 
 				constexpr static std::array batteryChargeColorPairs {
@@ -388,22 +389,22 @@ namespace pizda {
 
 				renderer->fillRectangle(
 					Rectangle(
-						batteryX + batteryTipWidth + batteryBodyThickness,
-						batteryY + batteryBodyThickness,
-						batteryWidth - batteryBodyThickness * 2 - batteryChargeWidth,
-						batteryHeight - batteryBodyThickness * 2
-					),
-					batteryChargeColorPair.second
-				);
-
-				renderer->fillRectangle(
-					Rectangle(
-						batteryX + batteryWidth - batteryBodyThickness - batteryChargeWidth,
+						batteryX + batteryBodyThickness,
 						batteryY + batteryBodyThickness,
 						batteryChargeWidth,
 						batteryHeight - batteryBodyThickness * 2
 					),
 					batteryChargeColorPair.first
+				);
+
+				renderer->fillRectangle(
+					Rectangle(
+						batteryX + batteryBodyThickness + batteryChargeWidth,
+						batteryY + batteryBodyThickness,
+						batteryMaxChargeWidth - batteryChargeWidth,
+						batteryHeight - batteryBodyThickness * 2
+					),
+					batteryChargeColorPair.second
 				);
 
 				// Voltage
@@ -414,7 +415,7 @@ namespace pizda {
 
 				renderer->putText(
 					Point(
-						batteryX + batteryTipWidth + (batteryWidth - batteryTipWidth) / 2 - Theme::fontSmall.getWidth(text.data()) / 2,
+						batteryX + (batteryWidth - batteryTipWidth) / 2 - Theme::fontSmall.getWidth(text.data()) / 2,
 						batteryY + batteryHeight / 2 - Theme::fontSmall.getLineHeight() / 2
 					),
 					&Theme::fontSmall,
