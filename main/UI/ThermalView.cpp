@@ -292,6 +292,7 @@ namespace pizda {
 			constexpr static uint8_t batteryHeight = histogramHeight;
 			constexpr static uint8_t batteryTipWidth = 2;
 			constexpr static uint8_t batteryTipHeight = 4;
+			constexpr static uint8_t batteryBodyThickness = 1;
 
 			const int32_t histogramX = bounds.getX() + toolbarMargin;
 			const int32_t histogramY = y2 - toolbarMargin - histogramHeight;
@@ -300,7 +301,7 @@ namespace pizda {
 			const int32_t batteryX = x2 - toolbarMargin - batteryWidth;
 			const int32_t batteryY = histogramY;
 			const int32_t batteryYCenter = batteryY + batteryHeight / 2;
-			constexpr uint16_t batteryMaxChargeWidth = batteryWidth - batteryTipWidth - 1 * 2;
+			constexpr uint16_t batteryMaxChargeWidth = batteryWidth - batteryTipWidth - batteryBodyThickness * 2;
 
 			// Rendering histogram
 			{
@@ -360,24 +361,49 @@ namespace pizda {
 				);
 
 				// Body
-				renderer->fillRectangle(
+				renderer->strokeRectangle(
 					Rectangle(batteryX + batteryTipWidth, batteryY, batteryWidth - batteryTipWidth, batteryHeight),
 					&Theme::bg1
 				);
 
 				// Charge
-				const auto batteryCharge = th.battery.getChargeUint16();
+				// const auto batteryCharge = th.battery.getChargeUint16();
+				static int32_t batteryChargeP = 0xFFFF;
+
+				batteryChargeP -= 0xFFFF * 10 / 1000;
+
+				if (batteryChargeP< 0)
+					batteryChargeP = 0xFFFF;
+
+				const uint16_t batteryCharge = static_cast<uint16_t>(batteryChargeP);
 				const auto batteryChargeWidth = Math::divideRounding<uint32_t>(batteryCharge * batteryMaxChargeWidth, 0xFFFF);
 
-				constexpr static std::array<const Color*, 3> batteryChargeColors {
-					&Theme::red,
-					&Theme::orange,
-					&Theme::green
+				constexpr static std::array batteryChargeColorPairs {
+					std::pair<const Color*, const Color*> { &Theme::red1, &Theme::red2 },
+					std::pair<const Color*, const Color*> { &Theme::orange1, &Theme::orange2 },
+					std::pair<const Color*, const Color*> { &Theme::green1, &Theme::green2 }
 				};
 
+				const auto& batteryChargeColorPair = batteryChargeColorPairs[Math::divideRounding<uint32_t>(batteryCharge * (batteryChargeColorPairs.size() - 1), 0xFFFF)];
+
 				renderer->fillRectangle(
-					Rectangle(batteryX + batteryWidth - 1 - batteryChargeWidth, batteryY + 1, batteryChargeWidth, batteryHeight - 1 * 2),
-					batteryChargeColors[Math::divideRounding<uint32_t>(batteryCharge * (batteryChargeColors.size() - 1), 0xFFFF)]
+					Rectangle(
+						batteryX + batteryTipWidth + batteryBodyThickness,
+						batteryY + batteryBodyThickness,
+						batteryWidth - batteryBodyThickness * 2 - batteryChargeWidth,
+						batteryHeight - batteryBodyThickness * 2
+					),
+					batteryChargeColorPair.second
+				);
+
+				renderer->fillRectangle(
+					Rectangle(
+						batteryX + batteryWidth - batteryBodyThickness - batteryChargeWidth,
+						batteryY + batteryBodyThickness,
+						batteryChargeWidth,
+						batteryHeight - batteryBodyThickness * 2
+					),
+					batteryChargeColorPair.first
 				);
 
 				// Voltage
@@ -392,7 +418,7 @@ namespace pizda {
 						batteryY + batteryHeight / 2 - Theme::fontSmall.getLineHeight() / 2
 					),
 					&Theme::fontSmall,
-					&Theme::bg3,
+					&Theme::bg1,
 					text.data()
 				);
 			}
@@ -415,21 +441,27 @@ namespace pizda {
 		}
 	}
 
-	void ThermalView::renderShadowedText(Renderer* renderer, const Point& position, const std::string_view text) {
+	void ThermalView::renderShadowedText(Renderer* renderer, const Point& position, const uint8_t fontScale, const Color* textColor, const Color* shadowColor, const std::string_view text) {
+		// Shadow
 		renderer->putText(
 			position + Point(_shadowOffset, _shadowOffset),
 			_font,
-			_fontScale,
-			&Theme::bg1,
+			fontScale,
+			shadowColor,
 			text
 		);
 
+		// Text
 		renderer->putText(
 			position,
 			_font,
-			_fontScale,
-			&Theme::fg1,
+			fontScale,
+			textColor,
 			text
 		);
+	}
+
+	void ThermalView::renderShadowedText(Renderer* renderer, const Point& position, const std::string_view text) {
+		renderShadowedText(renderer, position, _fontScale, &Theme::fg1, &Theme::bg1, text);
 	}
 }

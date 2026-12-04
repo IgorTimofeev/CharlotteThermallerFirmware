@@ -27,7 +27,7 @@ namespace pizda {
 		MenuItem::onRender(renderer, bounds);
 
 		if (Thermaller::getInstance().settings.thermalPalette == _palette) {
-			renderRightCircle(renderer, bounds, &Theme::green);
+			renderRightCircle(renderer, bounds, &Theme::green1);
 		}
 	}
 

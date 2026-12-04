@@ -47,7 +47,7 @@ namespace pizda {
 		MenuItem::onRender(renderer, bounds);
 
 		if (Thermaller::getInstance().settings.emissivityPercent == _emissivity)
-			renderRightCircle(renderer, bounds, &Theme::green);
+			renderRightCircle(renderer, bounds, &Theme::green1);
 	}
 
 	EmissivityMenuPage::EmissivityMenuPage() : MenuPage("Emissivity") {

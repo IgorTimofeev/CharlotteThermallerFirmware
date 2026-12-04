@@ -272,6 +272,6 @@ namespace pizda {
 		if (!_value)
 			return;
 
-		renderRightCircle(renderer, bounds, &Theme::green);
+		renderRightCircle(renderer, bounds, &Theme::green1);
 	}
 }
