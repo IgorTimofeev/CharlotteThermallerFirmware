@@ -367,16 +367,17 @@ namespace pizda {
 				);
 
 				// Charge
-				static int32_t batteryChargeP = 0xFFFF;
 
-				batteryChargeP -= 0xFFFF * 10 / 1000;
+				// static int32_t batteryChargeP = 0xFFFF;
+				//
+				// batteryChargeP -= 0xFFFF * 10 / 1000;
+				//
+				// if (batteryChargeP< 0)
+				// 	batteryChargeP = 0xFFFF;
+				//
+				// const uint16_t batteryCharge = static_cast<uint16_t>(batteryChargeP);
 
-				if (batteryChargeP< 0)
-					batteryChargeP = 0xFFFF;
-
-				const uint16_t batteryCharge = static_cast<uint16_t>(batteryChargeP);
-
-				// const auto batteryCharge = th.battery.getChargeUint16();
+				const auto batteryCharge = th.battery.getChargeUint16();
 				const auto batteryChargeWidth = Math::divideRounding<uint32_t>(batteryCharge * batteryMaxChargeWidth, 0xFFFF);
 
 				constexpr static std::array batteryChargeColorPairs {
