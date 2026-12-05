@@ -67,7 +67,7 @@ namespace pizda {
 				// NaN values is a common problem with MLX modules - it usually means that current pixel is broken
 				// We will mark such pixels as shitty ones and replace with average values later
 				if (std::isnan(sourceTemp)) {
-					frame[i] = std::numeric_limits<int16_t>::min();
+					frame[i] = MLXShittyTemperature;
 				}
 				else {
 					// Copying source float temperature and converting it to integer value with factor of 10
@@ -94,7 +94,7 @@ namespace pizda {
 
 			// Replacing all shitty pixels with computed average value
 			for (auto& i : frame) {
-				if (i == std::numeric_limits<int16_t>::min()) {
+				if (i == MLXShittyTemperature) {
 					i = static_cast<int16_t>(histogramAvg);
 				}
 			}
@@ -117,7 +117,7 @@ namespace pizda {
 
 		switch (th.settings.thermalPalette) {
 			case ThermalPalette::hunting: palette = Theme::thermalPaletteHunting; break;
-			case ThermalPalette::ironbow: palette =Theme::thermalPaletteIronbow; break;
+			case ThermalPalette::ironbow: palette = Theme::thermalPaletteIronbow; break;
 			case ThermalPalette::arctic: palette = Theme::thermalPaletteArctic ; break;
 			case ThermalPalette::whiteHot: palette = Theme::thermalPaletteWhiteHot; break;
 			case ThermalPalette::blackHot: palette = Theme::thermalPaletteBlackHot; break;
@@ -256,7 +256,7 @@ namespace pizda {
 				);
 			};
 
-			renderCross(center + Point(_shadowOffset, _shadowOffset), &Theme::bg1);
+			renderCross(center + Point(_textShadowOffset, _textShadowOffset), &Theme::bg1);
 			renderCross(center, &Theme::fg1);
 
 			// Text
@@ -446,7 +446,7 @@ namespace pizda {
 	void ThermalView::renderShadowedText(Renderer* renderer, const Point& position, const uint8_t fontScale, const Color* textColor, const Color* shadowColor, const std::string_view text) {
 		// Shadow
 		renderer->putText(
-			position + Point(_shadowOffset, _shadowOffset),
+			position + Point(_textShadowOffset, _textShadowOffset),
 			_font,
 			fontScale,
 			shadowColor,

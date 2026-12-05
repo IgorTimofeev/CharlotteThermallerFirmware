@@ -23,9 +23,12 @@ namespace pizda {
 			void onRender(Renderer* renderer, const Rectangle& bounds) override;
 
 		private:
+			constexpr static int16_t MLXShittyTemperature = std::numeric_limits<int16_t>::min();
+
 			constexpr static auto _font = &Theme::fontSmall;
 			constexpr static uint8_t _fontScale = 2;
-			constexpr static uint8_t _shadowOffset = 1;
+
+			constexpr static uint8_t _textShadowOffset = 1;
 
 			static void renderShadowedText(Renderer* renderer, const Point& position, const uint8_t fontScale, const Color* textColor, const Color* shadowColor, const std::string_view text);
 			static void renderShadowedText(Renderer* renderer, const Point& position, const std::string_view text);
