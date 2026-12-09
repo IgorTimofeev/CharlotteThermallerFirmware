@@ -425,21 +425,21 @@ namespace pizda {
 				);
 			}
 
-			// // Rendering FPS
-			// {
-			// 	std::array<char, 6> text {};
-			//
-			// 	// Left
-			// 	std::snprintf(text.data(), text.size(), "%d", th.FPS);
-			//
-			// 	renderer->putText(
-			// 		Point(10, 10),
-			// 		&Theme::fontSmall,
-			// 		5,
-			// 		&Theme::yellow,
-			// 		text.data()
-			// 	);
-			// }
+			// Rendering FPS
+			{
+				std::array<char, 6> text {};
+
+				// Left
+				std::snprintf(text.data(), text.size(), "%d", th.FPS);
+
+				renderer->putText(
+					Point(10, 10),
+					&Theme::fontSmall,
+					5,
+					&Theme::yellow,
+					text.data()
+				);
+			}
 		}
 	}
 

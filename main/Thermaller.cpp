@@ -53,7 +53,8 @@ namespace pizda {
 		);
 
 		renderer.setup(
-			false
+			true,
+			true
 		);
 
 		renderer.setTarget(&display);
@@ -162,7 +163,7 @@ namespace pizda {
 
 			FPS = 1'000'000 / (esp_timer_get_time() - time);
 
-			vTaskDelay(settings.interpolation ? 1 : pdMS_TO_TICKS(1'000 / 32));
+			vTaskDelay(settings.interpolation ? 1 : pdMS_TO_TICKS(1'000 / 60));
 		}
 	}
 
