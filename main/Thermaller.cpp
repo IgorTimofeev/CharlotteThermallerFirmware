@@ -155,15 +155,15 @@ namespace pizda {
 			joystick.tick();
 			batteryTick();
 
-			const auto time = esp_timer_get_time();
+			const auto timeUs = esp_timer_get_time();
 
 			application.tick();
 			application.updateLayout();
 			application.render();
 
-			FPS = 1'000'000 / (esp_timer_get_time() - time);
+			FPS = 1'000'000 / (esp_timer_get_time() - timeUs);
 
-			vTaskDelay(settings.interpolation ? 1 : pdMS_TO_TICKS(1'000 / 60));
+			vTaskDelay(1);
 		}
 	}
 

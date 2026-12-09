@@ -14,15 +14,13 @@
 
 namespace pizda {
 	void MLX90640::setup(i2c_master_bus_handle_t* I2CMasterBusHandle) {
-
 		frameMutex = xSemaphoreCreateMutex();
 
-		MLX90640_I2CInit(I2CMasterBusHandle, _slaveAddress, 800'000);
+		MLX90640_I2CInit(I2CMasterBusHandle, _slaveAddress, config::MLX::I2CFrequencyHz);
 		// vTaskDelay(pdMS_TO_TICKS(1000));
 
 		// MLX90640_I2CGeneralReset();
 		// vTaskDelay(pdMS_TO_TICKS(1000));
-
 
 		// // Should be 0x1901 at 0x240c
 		// // See https://www.sekorm.com/news/93963947.html
@@ -128,10 +126,6 @@ namespace pizda {
 		ESP_LOGI(_logTag, "EEPROM dump started");
 
 		printf("\n");
-
-		// --
-		// --
-		// --
 
 		for (size_t i = 0; i < 832; ++i) {
 			printf("0x%04X, ", _ee[i]);

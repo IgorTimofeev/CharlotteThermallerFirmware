@@ -76,6 +76,8 @@ namespace pizda {
 
 			class MLX {
 				public:
+					constexpr static uint32_t I2CFrequencyHz = 800'000;
+
 					constexpr static bool useDumpedEEPROMData = true;
 
 					constexpr static uint16_t dumpedEEPROMData[832] {
